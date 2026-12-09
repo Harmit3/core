@@ -108,6 +108,7 @@ jobs:
           packages=(
             "lean/CoreLemmas"
             "lean/monetary-invariants"
+            "lean/wots-chain"
           )
           for pkg in "${packages[@]}"; do
             if [ -d "$pkg" ]; then

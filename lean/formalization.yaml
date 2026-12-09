@@ -72,3 +72,34 @@ packages:
         symbol: MonetaryInvariants.merkle_binding_soundness
         statement_def: MonetaryInvariants.MerkleBindingSoundnessStmt
         status: verified
+
+  - name: wots-chain
+    path: lean/wots-chain
+    sparse_checkout_paths:
+      - lean/wots-chain
+    locked_spec_files:
+      - lean/wots-chain/WotsChain/WotsSpec.lean
+    editable_proof_files:
+      - lean/wots-chain/WotsChain/WotsProofs.lean
+    theorems:
+      - id: chain_add
+        symbol: WotsChain.chain_add
+        status: pending-verification
+      - id: verify_sign
+        symbol: WotsChain.verify_sign
+        status: pending-verification
+      - id: verify_out_of_range
+        symbol: WotsChain.verify_out_of_range
+        status: pending-verification
+      - id: chain_eq_or_collision
+        symbol: WotsChain.chain_eq_or_collision
+        status: pending-verification
+      - id: chain_candidate
+        symbol: WotsChain.chain_candidate
+        status: pending-verification
+      - id: smaller_digit_forgery_reduction
+        symbol: WotsChain.smaller_digit_forgery_reduction
+        status: pending-verification
+      - id: no_smaller_digit_forgery
+        symbol: WotsChain.no_smaller_digit_forgery
+        status: pending-verification
