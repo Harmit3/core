@@ -50,3 +50,5 @@ theorem extract_proof_length_eq_path
           simp [List.length_append, ih r v p hSub]
 
 end OpenChallenges
+
+#print axioms OpenChallenges.extract_proof_length_eq_path
