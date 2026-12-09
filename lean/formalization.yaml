@@ -72,3 +72,60 @@ packages:
         symbol: MonetaryInvariants.merkle_binding_soundness
         statement_def: MonetaryInvariants.MerkleBindingSoundnessStmt
         status: verified
+
+  - name: mersenne31
+    path: lean/mersenne31
+    mapped_rust_crate: crates/core-types
+    vector_export_exe: export-vectors
+    verified_vectors_file: vectors/mersenne31_vectors.json
+    sparse_checkout_paths:
+      - lean/mersenne31
+    locked_spec_files:
+      - lean/mersenne31/Mersenne31/FieldSpec.lean
+    editable_proof_files:
+      - lean/mersenne31/Mersenne31/FieldProofs.lean
+    theorems:
+      - id: closure
+        symbol: Mersenne31.closure
+        statement_def: Mersenne31.ClosureStmt
+        status: verified
+      - id: add_comm
+        symbol: Mersenne31.add_comm
+        statement_def: Mersenne31.AddCommStmt
+        status: verified
+      - id: mul_comm
+        symbol: Mersenne31.mul_comm
+        statement_def: Mersenne31.MulCommStmt
+        status: verified
+      - id: add_assoc
+        symbol: Mersenne31.add_assoc
+        statement_def: Mersenne31.AddAssocStmt
+        status: verified
+      - id: mul_assoc
+        symbol: Mersenne31.mul_assoc
+        statement_def: Mersenne31.MulAssocStmt
+        status: verified
+      - id: distributive
+        symbol: Mersenne31.distributive
+        statement_def: Mersenne31.DistribStmt
+        status: verified
+      - id: fold_mod
+        symbol: Mersenne31.fold_mod
+        statement_def: Mersenne31.FoldStmt
+        status: verified
+      - id: fast_reduce_eq_mod
+        symbol: Mersenne31.fast_reduce_eq_mod
+        statement_def: Mersenne31.FastReduceStmt
+        status: verified
+      - id: fast_mul_eq_mul
+        symbol: Mersenne31.fast_mul_eq_mul
+        statement_def: Mersenne31.FastMulStmt
+        status: verified
+      - id: sub_cancel
+        symbol: Mersenne31.sub_cancel
+        statement_def: Mersenne31.SubCancelStmt
+        status: verified
+      - id: product_fold_bound
+        symbol: Mersenne31.product_fold_bound
+        statement_def: Mersenne31.ProductFoldBoundStmt
+        status: verified

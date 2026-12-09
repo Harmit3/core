@@ -108,6 +108,7 @@ jobs:
           packages=(
             "lean/CoreLemmas"
             "lean/monetary-invariants"
+            "lean/mersenne31"
           )
           for pkg in "${packages[@]}"; do
             if [ -d "$pkg" ]; then
@@ -127,6 +128,10 @@ jobs:
           )
           diff -u vectors/verified_vectors.json /tmp/lean_verified_vectors.json
           echo "Lean 4 -> Rust verified_vectors.json matches byte-for-byte."
+
+          echo "=== Verifying Mersenne31 Lean -> Rust vectors ==="
+          (cd lean/mersenne31 && lake exe export-vectors) > /tmp/mersenne31_vectors.json
+          diff -u vectors/mersenne31_vectors.json /tmp/mersenne31_vectors.json
 
           echo "=== Verifying open challenge theorem signatures typecheck ==="
           (
