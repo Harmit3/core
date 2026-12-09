@@ -21,6 +21,7 @@ theorem extract_proof_length_eq_path
     | leaf v =>
       simp only [MonetaryInvariants.extractProof, Option.some.injEq, Prod.mk.injEq] at hExt
       rw [← hExt.2]
+      rfl
     | node l r =>
       simp [MonetaryInvariants.extractProof] at hExt
   | cons d ds ih =>
