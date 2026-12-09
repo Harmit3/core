@@ -15,6 +15,38 @@ theorem extract_proof_length_eq_path
     (proof : MonetaryInvariants.MerkleProof)
     (hExt : MonetaryInvariants.extractProof H tree path = some (val, proof)) :
     proof.length = path.length := by
-  sorry
+  induction path generalizing tree val proof with
+  | nil =>
+    cases tree with
+    | leaf v =>
+      simp only [MonetaryInvariants.extractProof, Option.some.injEq, Prod.mk.injEq] at hExt
+      rw [← hExt.2]
+      rfl
+    | node l r =>
+      simp [MonetaryInvariants.extractProof] at hExt
+  | cons d ds ih =>
+    cases tree with
+    | leaf v =>
+      simp [MonetaryInvariants.extractProof] at hExt
+    | node l r =>
+      cases d with
+      | left =>
+        cases hSub : MonetaryInvariants.extractProof H l ds with
+        | none =>
+          simp [MonetaryInvariants.extractProof, hSub] at hExt
+        | some vp =>
+          rcases vp with ⟨v, p⟩
+          simp only [MonetaryInvariants.extractProof, hSub, Option.some.injEq, Prod.mk.injEq] at hExt
+          rw [← hExt.2]
+          simp [List.length_append, ih l v p hSub]
+      | right =>
+        cases hSub : MonetaryInvariants.extractProof H r ds with
+        | none =>
+          simp [MonetaryInvariants.extractProof, hSub] at hExt
+        | some vp =>
+          rcases vp with ⟨v, p⟩
+          simp only [MonetaryInvariants.extractProof, hSub, Option.some.injEq, Prod.mk.injEq] at hExt
+          rw [← hExt.2]
+          simp [List.length_append, ih r v p hSub]
 
 end OpenChallenges
